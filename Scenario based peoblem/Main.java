@@ -1,0 +1,22 @@
+import java.util.Arrays;
+public class Main {
+    public static double[] extractWindow(
+            double[] samples, int start, int end) {
+
+        if (start < 0 || start > end) {
+            throw new IllegalArgumentException(
+                "Invalid start or end index"
+            );
+        }
+        return Arrays.copyOfRange(samples, start, end);
+    }
+    public static void main(String[] args) {
+        double[] samples = {
+            10.5, 20.5, 30.5, 40.5, 50.5
+        };
+        double[] result = extractWindow(samples, 1, 4);
+        System.out.println(Arrays.toString(result));
+        double[] result2 = extractWindow(samples, 3, 7);
+        System.out.println(Arrays.toString(result2));
+    }
+}
